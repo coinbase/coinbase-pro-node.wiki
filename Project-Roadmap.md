@@ -19,7 +19,7 @@
 
 ----
 
-**This was copied from [@rmm5t](http://github.com/rmm5t)'s set of API refactor suggestions ([https://github.com/coinbase/gdax-node/pull/178#issuecomment-354144035](https://github.com/coinbase/gdax-node/pull/178#issuecomment-354144035)):**
+**This was copied from [@rmm5t](http://github.com/rmm5t)'s set of API refactor suggestions ([#178 (comment)](https://github.com/coinbase/gdax-node/pull/178#issuecomment-354144035)):**
 
 > 1. Positional arguments for a library like this that wraps another REST API makes little sense. I think we should move this library towards keyword arguments as much as possible. 
 >     1. Keyword arguments better document themselves. 
