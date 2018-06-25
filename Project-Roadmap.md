@@ -44,10 +44,41 @@
 
 ----
 
-**This was copied from @fb55's [#56 (comment)](https://github.com/coinbase/gdax-node/issues/56#issuecomment-306560592):
+**This was copied from [@fb55](http://github.com/fb55)'s [#56 (comment)](https://github.com/coinbase/gdax-node/issues/56#issuecomment-306560592):
 
 > I personally would like to get this library to a state where it can be used on gdax.com, which currently duplicates most of the logic (sadly not in a way that would be useful to open-source). To get there we should replace request with superagent, which would give us support for running inside of browsers and promises out of the box.
 
 - [ ] Give us support for running inside of browsers and promises out of the box.
+
+----
+
+** This was copied from [@rmm5t](http://github.com/rmm5t)'s [#86 (comment)](https://github.com/coinbase/gdax-node/pull/86#issuecomment-355633592):
+
+I agree that this would make the callback interface more consistent with the promise interface , but the problem is that we have to consider backwards compatibility.
+
+I'd be more in favor of changing the promise signature to resolve with a `response` object, but also injecting a `response.data` on that object (representing the parsed version of `response.body`). Nonetheless, this would also be a backwards incompatible change and would need to be reserved for a major version bump release. 
+
+Pros/Cons: exposing the raw `response` object in the promise gives us better ability to monitor HTTP status codes, and HTTP headers (especially for pagination), but the problem is that it then binds us to our internal HTTP implementation. 
+
+In truth, the best approach would be to return a reformatted, simpler `response` object that only looks like:
+
+```js
+{
+  statusCode,
+  statusMessage,
+  headers,
+  body,
+  data,  // JSON parsed version of body
+}
+```
+
+By keeping the `response` signature clean like this, we don't have to worry when/if we change the underlying HTTP library, and if we need to expose more information later, we can do so in a forwards-compatible way by just adding another normalized key to the simpler `response` object.
+
+
+Steps I'd like to see:
+
+- [ ] Change the returned `response` object to match the pattern described above
+- [ ] Change the promise signature to return this `response` object instead of just the parsed `data`. This is backwards incompatible, and will require clients to reference `response.data` instead of just `data`.
+- [ ] Drop the 3rd argument from the callback signature such that it matches the standard node callback pattern of `(err, value)` (this should also make it more compatible with node features such as [`util.promisify() in v8`](https://nodejs.org/api/util.html#util_util_promisify_original)).
 
 ----
