@@ -41,3 +41,13 @@
 > **Perhaps, keyword arguments need to wait until a v2.0 release**, _BUT_ these are the kinds of considerations that make more-frequent releases more important, because they allow the community to keep up with rapid development and change. Allow for change and prepare for change, but don't hold too tightly to backwards compatibility forever. 
 > 
 > Forwards compatibility is the more interesting and beneficial design paradigm.
+
+----
+
+**This was copied from @fb55's [#56 (comment)](https://github.com/coinbase/gdax-node/issues/56#issuecomment-306560592):
+
+> I personally would like to get this library to a state where it can be used on gdax.com, which currently duplicates most of the logic (sadly not in a way that would be useful to open-source). To get there we should replace request with superagent, which would give us support for running inside of browsers and promises out of the box.
+
+- [ ] Give us support for running inside of browsers and promises out of the box.
+
+----
