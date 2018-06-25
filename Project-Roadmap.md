@@ -1,6 +1,6 @@
 # Initial Draft
 
-**This was copied from [@rmm5t](http://github.com/rmm5t)'s list of suggestions (https://github.com/coinbase/gdax-node/issues/148#issuecomment-351431901):**
+**This was copied from [@rmm5t](http://github.com/rmm5t)'s list of suggestions ([#148 (comment)](https://github.com/coinbase/gdax-node/issues/148#issuecomment-351431901)):**
 
 - [x]  Improve process for stable releases (including versioning, publishing, and documenting).
 - [x]  Move towards a more stable v1.0 release (along with careful considerations of backwards-incompatible changes and interim releases leading up to a v1.0 release).
@@ -19,7 +19,7 @@
 
 ----
 
-**This was copied from [@rmm5t](http://github.com/rmm5t)'s set of API refactor suggestions:**
+**This was copied from [@rmm5t](http://github.com/rmm5t)'s set of API refactor suggestions ([https://github.com/coinbase/gdax-node/pull/178#issuecomment-354144035](https://github.com/coinbase/gdax-node/pull/178#issuecomment-354144035)):**
 
 > 1. Positional arguments for a library like this that wraps another REST API makes little sense. I think we should move this library towards keyword arguments as much as possible. 
 >     1. Keyword arguments better document themselves. 
